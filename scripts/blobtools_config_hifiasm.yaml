@@ -2,7 +2,7 @@ assembly:
   accession: sarcocystis_assembly_hifiasm ###the name of your assembly
   level: contig ### scaffold or contig
   prefix: sarcocystis_assembly_hifiasm ###the name of your assembly
-  file: /work/soghigian_lab/huiqing.yeo/sarcocyst_assembly/hifiasm/unmapped/blobtools2/sarcocystis_assembly_hifiasm.fastq.gz
+  file: /work/soghigian_lab/huiqing.yeo/sarcocyst_assembly/hifiasm/blobtools2/sarcocystis_assembly_hifiasm.fastq.gz
   scaffold-count: 5419 ###get from bbmap
   span: 158924897 ###get from bbmap genome size
 busco:
@@ -10,7 +10,7 @@ busco:
     - eukaryota_odb10 ###might be different ODB set depending on what you're working with
   lineages:
     - eukaryota_odb10 ###same as above
-  download_dir: /work/soghigian_lab/huiqing.yeo/sarcocyst_assembly/hifiasm/unmapped/blobtools2/busco_db
+  download_dir: /work/soghigian_lab/huiqing.yeo/sarcocyst_assembly/hifiasm/blobtools2/busco_db
 settings:
   blast_chunk: 100000
   blast_max_chunks: 10
@@ -30,7 +30,7 @@ reads:
   paired: []
   single:
     - base_count: 164489725 ###the number of bases in your reads (from line 44 in the run script)
-      file: /work/soghigian_lab/huiqing.yeo/sarcocyst_assembly/hifiasm/unmapped/blobtools2/sarcocystis_reads.fastq.gz
+      file: /work/soghigian_lab/huiqing.yeo/sarcocyst_assembly/hifiasm/blobtools2/sarcocystis_reads.fastq.gz
       platform: OXFORD_NANOPORE ###change to whatever the sequencing platform is
       prefix: sarcocystis_reads ###change to whatever the prefix is on your concatenated fastq.gz
 similarity:

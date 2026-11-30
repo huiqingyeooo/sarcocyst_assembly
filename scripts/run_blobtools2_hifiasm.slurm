@@ -3,8 +3,9 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=48
-#SBATCH --time=72:00:00
+#SBATCH --time=5-00:00:00
 #SBATCH --mem=160G
+#SBATCH --output=slurm-blobtools-hifiasm-%j.out
 
 ####### Set environment variables ###############
 source ~/software/init-conda-sl
@@ -27,9 +28,9 @@ cd ${BLOBTOOLS_FOLDER}
 #ln -s /work/soghigian_lab/huiqing.yeo/sarcocyst_assembly/flye/unmapped/assembly.fasta sarcocystis_assembly_flye.fasta
 
 #make variables from the links created
-asm=sarcocystis_assembly_flye.fasta
+asm=sarcocystis_assembly_hifiasm.fasta
 r1=sarcocystis_reads.fastq.gz
-name=sarcocystis_assembly_flye #make sure this matches with the assembly prefix in config_abs.yaml
+name=sarcocystis_assembly_hifiasm #make sure this matches with the assembly prefix in config_abs.yaml
 
 #if you have just one fastq.gz you can just comment this out
 #but make sure you make the corresponding change in the config_abs.yaml

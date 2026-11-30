@@ -2,9 +2,10 @@
 ####### Reserve computing resources #############
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=24
-#SBATCH --time=24:00:00
-#SBATCH --mem=100G
+#SBATCH --cpus-per-task=48
+#SBATCH --time=5-00:00:00
+#SBATCH --mem=160G
+#SBATCH --output=slurm-blobtools-%j.out
 
 ####### Set environment variables ###############
 source ~/software/init-conda-sl
@@ -55,4 +56,19 @@ name=sarcocystis_assembly_flye #make sure this matches with the assembly prefix 
 # Ignore user-site packages. python resolves the first generic top level lib which in my case was geneminer
 export PYTHONNOUSERSITE=1
 
-btk pipeline run --tool blobtoolkit --config /work/soghigian_lab/huiqing.yeo/sarcocyst_assembly/scripts/blobtools_config.yaml --threads 24 --workdir ${BLOBTOOLS_FOLDER}
+cd /work/soghigian_lab/huiqing.yeo/sarcocyst_assembly/flye/unmapped/blobtools2/blastn
+
+snakemake -p -j 30 \
+  --directory /work/soghigian_lab/huiqing.yeo/sarcocyst_assembly/flye/unmapped/blobtools2/blastn \
+  --configfile /work/soghigian_lab/huiqing.yeo/sarcocyst_assembly/flye/unmapped/blobtools2/config.yaml \
+  --latency-wait 60 \
+  --stats /work/soghigian_lab/huiqing.yeo/sarcocyst_assembly/flye/unmapped/blobtools2/blastn.stats \
+  --restart-times 0 \
+  --rerun-incomplete \
+  -s /work/soghigian_lab/apps/conda/envs/sepp/lib/python3.9/site-packages/blobtoolkit-snakefiles/blastn.smk
+
+cd ${BLOBTOOLS_FOLDER}
+
+btk pipeline run --tool blobtoolkit --config /work/soghigian_lab/huiqing.yeo/sarcocyst_assembly/scripts/blobtools_config.yaml --threads 48 --workdir ${BLOBTOOLS_FOLDER}
+
+echo "Job finised with exit code $? at: `date`"
